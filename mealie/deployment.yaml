@@ -17,6 +17,8 @@ metadata:
   namespace: mealie
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: mealie
@@ -27,7 +29,7 @@ spec:
     spec:
       containers:
         - name: mealie
-          image: ghcr.io/mealie-recipes/mealie:v3.25.1
+          image: ghcr.io/mealie-recipes/mealie:v3.29.0
           env:
             - name: PUID
               value: "1000"
