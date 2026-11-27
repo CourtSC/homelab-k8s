@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/longhorn/longhorn
-    targetRevision: v1.7.2
+    targetRevision: v1.8.2
     path: chart
     helm:
       values: |
