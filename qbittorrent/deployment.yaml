@@ -39,6 +39,10 @@ spec:
       labels:
         app: qbittorrent
     spec:
+      dnsConfig:
+        options:
+          - name: ndots
+            value: "1"
       initContainers:
         - name: update-servers
           image: qmcgaw/gluetun
