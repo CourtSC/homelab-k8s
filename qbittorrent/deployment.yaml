@@ -52,6 +52,8 @@ spec:
               value: "openvpn"
             - name: OPENVPN_PROTOCOL
               value: "tcp"
+            - name: UPDATER_PERIOD
+              value: "24h"
             - name: OPENVPN_USER
               valueFrom:
                 secretKeyRef:
