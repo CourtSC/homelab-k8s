@@ -39,6 +39,16 @@ spec:
       labels:
         app: qbittorrent
     spec:
+      initContainers:
+        - name: update-servers
+          image: qmcgaw/gluetun
+          command:
+            - sh
+            - -c
+            - '/gluetun-entrypoint update -providers "private internet access" || echo "server update failed, using built-in list"'
+          volumeMounts:
+            - name: gluetun-servers
+              mountPath: /gluetun/servers
       containers:
         - name: gluetun
           image: qmcgaw/gluetun
@@ -73,6 +83,8 @@ spec:
           volumeMounts:
             - name: dev-tun
               mountPath: /dev/net/tun
+            - name: gluetun-servers
+              mountPath: /gluetun/servers
         - name: qbittorrent
           image: lscr.io/linuxserver/qbittorrent:latest
           env:
@@ -90,6 +102,8 @@ spec:
             - name: downloads
               mountPath: /downloads
       volumes:
+        - name: gluetun-servers
+          emptyDir: {}
         - name: dev-tun
           hostPath:
             path: /dev/net/tun
