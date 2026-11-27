@@ -66,6 +66,8 @@ spec:
               value: "24h"
             - name: DNS_UPSTREAM_RESOLVER_TYPE
               value: "doh"
+            - name: HEALTH_TARGET_ADDRESSES
+              value: "1.1.1.1:443,8.8.8.8:443"
             - name: OPENVPN_USER
               valueFrom:
                 secretKeyRef:
