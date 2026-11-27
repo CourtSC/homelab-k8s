@@ -29,6 +29,8 @@ metadata:
   namespace: downloads
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: qbittorrent
@@ -48,6 +50,8 @@ spec:
               value: "private internet access"
             - name: VPN_TYPE
               value: "openvpn"
+            - name: OPENVPN_PROTOCOL
+              value: "tcp"
             - name: OPENVPN_USER
               valueFrom:
                 secretKeyRef:
